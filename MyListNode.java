@@ -1,14 +1,17 @@
 public class MyListNode <T> {
+    //private variables
     private T data;
     private MyListNode<T> previous;
     private MyListNode<T> next;
 
+    //constructor
     public MyListNode(T data) {
         this.data = data;
         previous = null;
         next = null;
     }
 
+    //getters and setters
     public MyListNode<T> getPrevious() {
         return previous;
     }

@@ -8,7 +8,8 @@ public class Test {
         myList.addToFront(16);
         myList.addToEnd(768908765);
         myList.addToEnd(8008135);
-        myList.removeFromFront();
+        myList.removeFromEnd();
         System.out.println(myList);
+        System.out.println(myList.contains(67));
     }
 }

@@ -1,11 +1,22 @@
-public class MyCircularLinkedList <T>{
-    private MyListNode<T> head;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
 
+import javax.xml.crypto.Data;
+
+public class MyCircularLinkedList <T>{
+    //private listnode variable
+    private MyListNode<T> head;
+    private int size = 0;
+
+    //constructor
     public MyCircularLinkedList() {
         head = null;
     }
 
+    //adds to front
     public void addToFront(T data) {
+        //increase the size
+        size++;
         //if the list is null (edge case)
         if(head == null) {
             head = new MyListNode<>(data);
@@ -28,14 +39,15 @@ public class MyCircularLinkedList <T>{
         head = nodeToAdd;
     }
 
+    //to string; prints head <-> et cetera
     @Override
-    public String toString() {
+    public String toString()  throws NullPointerException {
         String output = "";
         MyListNode<T> current = head;
 
         //edge case - head is null
         if(head == null) {
-            return "null";
+            throw new NullPointerException("this is null error error");
         }
 
         output += current.getData();
@@ -49,7 +61,10 @@ public class MyCircularLinkedList <T>{
         return output + " <->";
     }
 
+    //adds a link to the end
     public void addToEnd(T data) {
+        //add to size
+        size++;
         //if the list is null (edge case)
         if(head == null) {
             head = new MyListNode<>(data);
@@ -69,14 +84,19 @@ public class MyCircularLinkedList <T>{
         head.setPrevious(nodeToAdd);
     }
     
+    //removes the head
     public void removeFromFront() {
         if(head==null) {
             return;
         }
+        //if the head is the only thing
         else if(head.getNext() == null && head.getPrevious() == null) {
             head = null;
+            //decrease size
+            size--;
         }
 
+        //creates a new variable for the second object then makes it the head while disconnecting the old head and connecting the new head to the old links
         else {
             MyListNode<T> newFront = head.getNext();
             newFront.setPrevious(head.getPrevious());
@@ -87,7 +107,62 @@ public class MyCircularLinkedList <T>{
             head = newFront;
 
             newFront.getPrevious().setNext(newFront);
+            //decrease size
+            size--;
+        }
+        
+    }
+
+    public void removeFromEnd() {
+        if(head==null) {
+            return;
+        }
+        //if the head is the only thing
+        else if(head.getNext() == null && head.getPrevious() == null) {
+            head = null;
+            //decrease size
+            size--;
+        }
+        else {
+            MyListNode<T> end = head.getPrevious();
+            head.setPrevious(end.getPrevious());
+            end.getPrevious().setNext(head);
+            end.setPrevious(null);
+            end.setNext(null);
+            //decrease size
+            size--;
         }
     }
 
+    //checks if the linked list has a piece of data
+    public boolean contains(T data) {
+        T array[] = toArray();
+
+        for(int i = 0; i < array.length; i++ ) {
+            if(array[i] == data) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    //returns the size of the list
+    public int size() {
+        return size;
+    }
+
+    //turns the linkedlist into a 1d array
+    @SuppressWarnings("unchecked")
+    public T[] toArray() {
+        ArrayList<T> linkedArray = new ArrayList<>();
+        
+        MyListNode<T> nodeToAdd = head;
+
+        for(int i = 0; i < size; i++) {
+            linkedArray.add(nodeToAdd.getData());
+            nodeToAdd = nodeToAdd.getNext();
+        }
+
+        return (T[]) linkedArray.toArray(new Object[size]);
+    }
 }
